@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistem Ekosistem & SIM Dapur MBG Terpadu</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+body {font-family: 'Inter', sans-serif; background-color: #F8FAFC; color: #1E293B;}
+.chart-container {position: relative; width: 100%; max-width: 700px; margin-left: auto; margin-right: auto; height: 320px; max-height: 400px;}
+@media (min-width: 768px) {.chart-container {height: 380px;}}
+.bg-primary {background-color: #1E3A8A;}
+.text-primary {color: #1E3A8A;}
+.border-primary {border-color: #1E3A8A;}
+.bg-accent {background-color: #F97316;}
+.text-accent {color: #F97316;}
+.bg-teal-custom {background-color: #14B8A6;}
+.text-teal-custom {color: #14B8A6;}
+.bg-yellow-custom {background-color: #EAB308;}
+.wireframe-scroll::-webkit-scrollbar {width: 6px;}
+.wireframe-scroll::-webkit-scrollbar-track {background: #f1f5f9;}
+.wireframe-scroll::-webkit-scrollbar-thumb {background: #cbd5e1; border-radius: 4px;}
+.wireframe-scroll::-webkit-scrollbar-thumb:hover {background: #94a3b8;}
+</style>
+</head>
+<body class="antialiased pb-20">
+<nav class="bg-primary text-white sticky top-0 z-50 shadow-md">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+<div class="font-bold text-xl tracking-wide flex items-center gap-2">
+<span class="text-2xl">🍲</span> SIM-MBG TERPADU
+</div>
+<div class="hidden lg:flex space-x-5 text-sm font-semibold text-blue-100">
+<a href="#skala" class="hover:text-white transition">Skala Data</a>
+<a href="#prd" class="hover:text-yellow-custom transition text-white border-b-2 border-yellow-custom pb-1">PRD Sistem v2.0</a>
+<a href="#wireframe" class="hover:text-yellow-custom transition text-white border-b-2 border-yellow-custom pb-1">Wireframe MVP</a>
+</div>
+</div>
+</nav>
+<header class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 text-center">
+<h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-primary leading-tight mb-6">
+Sistem Informasi Manajemen Terpadu<br>
+<span class="text-accent">Dapur Makan Bergizi Gratis</span>
+</h1>
+<p class="mt-4 text-xl text-slate-600 max-w-4xl mx-auto font-light leading-relaxed">
+Integrasi arsitektur data nasional dengan spesifikasi produk (PRD) yang dipertajam melalui komparasi industri. Solusi digital untuk transparansi rantai pasok, efisiensi HPP, pelacakan distribusi presisi, dan rekonsiliasi keuangan otomatis.
+</p>
+</header>
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-white rounded-2xl shadow-lg p-8 border-t-4 border-primary flex flex-col items-center text-center">
+<div class="text-5xl mb-4">🎯</div>
+<h3 class="text-lg font-semibold text-slate-500 uppercase tracking-wider">Target Penerima</h3>
+<p class="text-5xl font-black text-primary mt-2">82.9<span class="text-2xl text-slate-500 font-bold"> Jt</span></p>
+</div>
+<div class="bg-white rounded-2xl shadow-lg p-8 border-t-4 border-accent flex flex-col items-center text-center">
+<div class="text-5xl mb-4">🏗️</div>
+<h3 class="text-lg font-semibold text-slate-500 uppercase tracking-wider">Total Dapur</h3>
+<p class="text-5xl font-black text-accent mt-2">30k<span class="text-2xl text-slate-500 font-bold">+</span></p>
+</div>
+<div class="bg-white rounded-2xl shadow-lg p-8 border-t-4 border-teal-500 flex flex-col items-center text-center">
+<div class="text-5xl mb-4">💰</div>
+<h3 class="text-lg font-semibold text-slate-500 uppercase tracking-wider">Anggaran Awal</h3>
+<p class="text-5xl font-black text-teal-custom mt-2">71<span class="text-2xl text-slate-500 font-bold"> T</span></p>
+</div>
+</section>
+<section id="skala" class="bg-white rounded-3xl shadow-md p-6 border border-slate-100 grid grid-cols-1 lg:grid-cols-2 gap-10">
+<div>
+<h2 class="text-2xl font-bold text-primary mb-4">Demografi Penerima Manfaat</h2>
+<div class="chart-container" style="height: 280px;">
+<canvas id="demografiChart"></canvas>
+</div>
+</div>
+<div>
+<h2 class="text-2xl font-bold text-primary mb-4">Kebutuhan Komoditas Utama</h2>
+<div class="chart-container" style="height: 280px;">
+<canvas id="komoditasChart"></canvas>
+</div>
+</div>
+</section>
+<section id="prd" class="scroll-mt-24">
+<div class="mb-8 border-b-2 border-primary pb-4">
+<h2 class="text-4xl font-extrabold text-primary flex items-center gap-3">
+<span>📑</span> Product Requirements Document (PRD)
+</h2>
+<p class="text-slate-500 mt-2 text-lg">SIM-Dapur MBG Terpadu v2.0 - Hasil Integrasi Analisis Industri</p>
+</div>
+<div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+<div class="bg-slate-50 p-6 border-b border-slate-200 grid grid-cols-1 md:grid-cols-4 gap-4 text-sm">
+<div><span class="text-slate-500 block">Dokumen Status:</span> <span class="font-bold text-green-600 bg-green-100 px-2 py-1 rounded">Approved MVP v2.0</span></div>
+<div><span class="text-slate-500 block">Integrasi Referensi:</span> <span class="font-semibold text-slate-800">Rapor MBG & MBG Connect</span></div>
+<div><span class="text-slate-500 block">Pemilik Produk:</span> <span class="font-semibold text-slate-800">Badan Gizi Nasional</span></div>
+<div><span class="text-slate-500 block">Fokus Fase 1:</span> <span class="font-semibold text-slate-800">Logistik, Keuangan & Transparansi</span></div>
+</div>
+<div class="p-6 md:p-8 space-y-8">
+<div>
+<h3 class="text-xl font-bold text-primary mb-3 border-l-4 border-accent pl-3">1. Latar Belakang & Objective</h3>
+<p class="text-slate-600 leading-relaxed mb-3">
+Sistem ini dirancang untuk mendigitalkan seluruh proses operasional 30.000+ Dapur MBG. Menggabungkan arsitektur rantai pasok mandiri dengan temuan industri terkini, sistem ini harus memecahkan 4 masalah utama: inefisiensi belanja bahan, kebocoran distribusi, penagihan invoice manual, dan *blind spot* kualitas makanan di sekolah.
+</p>
+</div>
+<div>
+<h3 class="text-xl font-bold text-primary mb-3 border-l-4 border-accent pl-3">2. Multi-Stakeholder User Personas</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+<div class="bg-blue-50 p-4 rounded-lg border border-blue-100">
+<h4 class="font-bold text-blue-800 mb-1">👨‍🍳 Kepala Dapur (Manager)</h4>
+<p class="text-sm text-slate-600">Kontrol operasional, persetujuan belanja bahan, pemantauan produksi, dan persetujuan invoice ke Yayasan.</p>
+</div>
+<div class="bg-purple-50 p-4 rounded-lg border border-purple-100">
+<h4 class="font-bold text-purple-800 mb-1">🏢 Yayasan / Pemda (Pemantau)</h4>
+<p class="text-sm text-slate-600">Menerima laporan konsolidasi harian, memverifikasi invoice otomatis (e-billing), dan memantau HPP makro.</p>
+</div>
+<div class="bg-orange-50 p-4 rounded-lg border border-orange-100">
+<h4 class="font-bold text-orange-800 mb-1">📦 Tim Logistik & Gudang</h4>
+<p class="text-sm text-slate-600">Menerima notifikasi stok menipis, memproses *Goods Receipt*, dan mengelola siklus FIFO bahan mentah.</p>
+</div>
+<div class="bg-teal-50 p-4 rounded-lg border border-teal-100">
+<h4 class="font-bold text-teal-800 mb-1">🚚 Kurir Distribusi</h4>
+<p class="text-sm text-slate-600">Akses *Mobile-first* untuk *tracking tray*, manifest rute, dan bukti serah terima digital (e-POD).</p>
+</div>
+<div class="bg-pink-50 p-4 rounded-lg border border-pink-100">
+<h4 class="font-bold text-pink-800 mb-1">🏫 Pihak Sekolah (Penerima)</h4>
+<p class="text-sm text-slate-600">Validasi penerimaan boks, input rating kepuasan rasa/kualitas, dan pelaporan sisa makanan (food waste).</p>
+</div>
+</div>
+</div>
+<div>
+<h3 class="text-xl font-bold text-primary mb-4 border-l-4 border-accent pl-3">3. Rincian Modul Fitur Komprehensif (MVP Scope)</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-100 text-slate-700">
+<th class="p-3 border-b-2 border-slate-200 font-semibold">Modul Integrasi</th>
+<th class="p-3 border-b-2 border-slate-200 font-semibold">Fitur / Kebutuhan Detail</th>
+<th class="p-3 border-b-2 border-slate-200 font-semibold">Prioritas</th>
+</tr>
+</thead>
+<tbody class="text-sm text-slate-600">
+<tr class="border-b border-slate-100 hover:bg-slate-50">
+<td class="p-3 font-semibold text-primary align-top">A. Smart Procurement & Stok</td>
+<td class="p-3">
+<ul class="list-disc pl-4 space-y-1">
+<li><span class="font-semibold text-slate-800">Perencanaan Belanja Otomatis:</span> Konversi jadwal menu menjadi daftar belanja presisi untuk mencegah over/understock.</li>
+<li>Pencatatan mutasi stok real-time dengan notifikasi batas minimum.</li>
+</ul>
+</td>
+<td class="p-3 align-top"><span class="bg-red-100 text-red-700 px-2 py-1 rounded text-xs font-bold">P0 (Kritis)</span></td>
+</tr>
+<tr class="border-b border-slate-100 hover:bg-slate-50">
+<td class="p-3 font-semibold text-primary align-top">B. Produksi & Siklus Menu</td>
+<td class="p-3">
+<ul class="list-disc pl-4 space-y-1">
+<li>Manajemen Siklus Menu berdasarkan standar gizi (AKG).</li>
+<li>Checklist QC Produksi & kalkulator otomatis kebutuhan bahan harian.</li>
+</ul>
+</td>
+<td class="p-3 align-top"><span class="bg-red-100 text-red-700 px-2 py-1 rounded text-xs font-bold">P0 (Kritis)</span></td>
+</tr>
+<tr class="border-b border-slate-100 hover:bg-slate-50">
+<td class="p-3 font-semibold text-primary align-top">C. Distribusi & Manajemen Tray</td>
+<td class="p-3">
+<ul class="list-disc pl-4 space-y-1">
+<li><span class="font-semibold text-slate-800">Tracking Tray Aset:</span> Pelacakan boks/tray yang keluar dan kembali (Reverse Logistics).</li>
+<li>Live tracking kurir dan konfirmasi penerimaan (e-POD) via QR Code sekolah.</li>
+</ul>
+</td>
+<td class="p-3 align-top"><span class="bg-red-100 text-red-700 px-2 py-1 rounded text-xs font-bold">P0 (Kritis)</span></td>
+</tr>
+<tr class="border-b border-slate-100 hover:bg-slate-50">
+<td class="p-3 font-semibold text-primary align-top">D. Invoicing & Finansial</td>
+<td class="p-3">
+<ul class="list-disc pl-4 space-y-1">
+<li><span class="font-semibold text-slate-800">Auto-Invoicing:</span> Pembuatan tagihan otomatis ke Yayasan berdasarkan jumlah porsi terdistribusi (e-POD valid).</li>
+<li>Pemisahan rekaman Biaya Variabel (Bahan Baku) vs Biaya Tetap (Sewa/Gaji) untuk kalkulasi HPP riil.</li>
+<li>Ekspor Laporan format Excel untuk keperluan audit BPK/Donatur.</li>
+</ul>
+</td>
+<td class="p-3 align-top"><span class="bg-yellow-100 text-yellow-700 px-2 py-1 rounded text-xs font-bold">P1 (Penting)</span></td>
+</tr>
+<tr class="hover:bg-slate-50">
+<td class="p-3 font-semibold text-primary align-top">E. Umpan Balik Transparan</td>
+<td class="p-3">
+<ul class="list-disc pl-4 space-y-1">
+<li><span class="font-semibold text-slate-800">School Feedback Loop:</span> Portal khusus guru/komite sekolah untuk merating rasa, kesesuaian menu, dan ketepatan waktu.</li>
+</ul>
+</td>
+<td class="p-3 align-top"><span class="bg-yellow-100 text-yellow-700 px-2 py-1 rounded text-xs font-bold">P1 (Penting)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="wireframe" class="scroll-mt-24">
+<div class="mb-8 border-b-2 border-primary pb-4">
+<h2 class="text-4xl font-extrabold text-primary flex items-center gap-3">
+<span>🖥️</span> Mockup UI/UX Wireframe Terpadu (MVP)
+</h2>
+<p class="text-slate-500 mt-2 text-lg">Tampilan Dashboard Kepala Dapur (Mencakup modul Belanja, Invoice, & Feedback)</p>
+</div>
+<div class="mx-auto rounded-xl border border-slate-300 shadow-2xl overflow-hidden flex flex-col md:flex-row bg-slate-100 h-[800px] text-sm font-sans" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+<aside class="w-full md:w-64 bg-slate-900 text-slate-300 flex flex-col flex-shrink-0">
+<div class="h-16 flex items-center px-6 border-b border-slate-800 bg-slate-950">
+<span class="text-lg font-bold text-white tracking-wider flex items-center gap-2">
+<span>🍲</span> SIM-MBG v2
+</span>
+</div>
+<div class="p-4 overflow-y-auto wireframe-scroll">
+<p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">Operasional Harian</p>
+<nav class="space-y-1">
+<a href="#" class="flex items-center gap-3 bg-blue-600 text-white px-3 py-2.5 rounded-lg font-medium transition">
+<span>📊</span> Dashboard Induk
+</a>
+<a href="#" class="flex items-center justify-between hover:bg-slate-800 hover:text-white px-3 py-2.5 rounded-lg transition">
+<div class="flex items-center gap-3"><span>📋</span> Siklus Menu</div>
+</a>
+<a href="#" class="flex items-center justify-between hover:bg-slate-800 hover:text-white px-3 py-2.5 rounded-lg transition group">
+<div class="flex items-center gap-3"><span>🛒</span> Plan Belanja</div>
+<span class="bg-red-500 text-white text-[10px] px-1.5 py-0.5 rounded-full group-hover:bg-red-600">!</span>
+</a>
+<a href="#" class="flex items-center gap-3 hover:bg-slate-800 hover:text-white px-3 py-2.5 rounded-lg transition">
+<span>📦</span> Stok & Gudang
+</a>
+<a href="#" class="flex items-center gap-3 hover:bg-slate-800 hover:text-white px-3 py-2.5 rounded-lg transition">
+<span>🍳</span> Produksi Dapur
+</a>
+<a href="#" class="flex items-center gap-3 hover:bg-slate-800 hover:text-white px-3 py-2.5 rounded-lg transition">
+<span>🚚</span> Distribusi & Tray
+</a>
+</nav>
+<p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mt-6 mb-3">Keuangan & Evaluasi</p>
+<nav class="space-y-1">
+<a href="#" class="flex items-center gap-3 hover:bg-slate-800 hover:text-white px-3 py-2.5 rounded-lg transition">
+<span>🧾</span> Invoice Yayasan
+</a>
+<a href="#" class="flex items-center gap-3 hover:bg-slate-800 hover:text-white px-3 py-2.5 rounded-lg transition">
+<span>💰</span> HPP & Biaya
+</a>
+<a href="#" class="flex items-center gap-3 hover:bg-slate-800 hover:text-white px-3 py-2.5 rounded-lg transition">
+<span>⭐</span> Ulasan Sekolah
+</a>
+<a href="#" class="flex items-center gap-3 hover:bg-slate-800 hover:text-white px-3 py-2.5 rounded-lg transition">
+<span>📊</span> Ekspor Laporan
+</a>
+</nav>
+</div>
+<div class="mt-auto p-4 border-t border-slate-800 bg-slate-950">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-700 flex items-center justify-center text-white font-bold">A</div>
+<div>
+<p class="text-xs text-white font-medium">Bpk. Ahmad</p>
+<p class="text-[10px] text-slate-400">Kepala Dapur 001</p>
+</div>
+</div>
+</div>
+</aside>
+<main class="flex-1 flex flex-col overflow-hidden bg-slate-50">
+<header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 flex-shrink-0 z-10 shadow-sm">
+<div class="flex items-center gap-4">
+<h2 class="text-lg font-bold text-slate-800">Overview Dapur Utama</h2>
+<span class="bg-green-100 text-green-700 px-2 py-0.5 rounded text-xs font-semibold border border-green-200">System Normal</span>
+</div>
+<div class="flex items-center gap-4 text-slate-500">
+<span class="text-sm font-medium">11 Maret 2026</span>
+<div class="h-6 w-px bg-slate-300"></div>
+<span class="cursor-pointer hover:text-primary">🔔 <span class="bg-red-500 text-white text-[9px] rounded-full px-1.5 py-0.5 relative -top-2 -left-2">3</span></span>
+</div>
+</header>
+<div class="p-6 overflow-y-auto wireframe-scroll flex-1">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
+<div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col">
+<span class="text-xs text-slate-500 font-semibold uppercase">Porsi Selesai (e-POD)</span>
+<span class="text-2xl font-bold text-slate-800 mt-1">3,150</span>
+<span class="text-[11px] text-slate-500 mt-1">Dari target 3,200 (98%)</span>
+</div>
+<div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col">
+<span class="text-xs text-slate-500 font-semibold uppercase">Pengembalian Tray</span>
+<span class="text-2xl font-bold text-orange-500 mt-1">92%</span>
+<span class="text-[11px] text-slate-500 mt-1">256 Tray belum kembali</span>
+</div>
+<div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col">
+<span class="text-xs text-slate-500 font-semibold uppercase">HPP Riil Hari Ini</span>
+<span class="text-2xl font-bold text-primary mt-1">Rp 14.850</span>
+<span class="text-[11px] text-green-600 mt-1">↓ Rp 150 (Variabel Cost)</span>
+</div>
+<div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col lg:col-span-2 bg-gradient-to-r from-blue-50 to-white">
+<div class="flex justify-between items-start">
+<div>
+<span class="text-xs text-blue-800 font-bold uppercase">Nilai Invoice Tertunda (Unbilled)</span>
+<span class="text-2xl font-black text-blue-900 mt-1 block">Rp 46.777.500</span>
+<span class="text-[11px] text-blue-600 mt-1">Otomatis di-generate untuk Yayasan</span>
+</div>
+<button class="bg-blue-600 text-white text-xs px-3 py-1.5 rounded shadow hover:bg-blue-700 transition">Proses Billing</button>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<div class="lg:col-span-2 flex flex-col gap-6">
+<div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+<div class="px-5 py-3 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+<h3 class="font-bold text-slate-800 text-sm flex items-center gap-2"><span>🛒</span> Rencana Belanja Cerdas (Besok)</h3>
+<span class="text-[10px] bg-yellow-100 text-yellow-800 px-2 py-0.5 rounded border border-yellow-200 font-medium">Berdasarkan Siklus Menu D</span>
+</div>
+<div class="p-0">
+<table class="w-full text-left">
+<thead>
+<tr class="text-[11px] uppercase text-slate-400 border-b border-slate-100 bg-slate-50">
+<th class="py-2 px-4 font-semibold">Bahan Baku (Sistem Prediksi)</th>
+<th class="py-2 px-4 font-semibold text-right">Stok Gudang</th>
+<th class="py-2 px-4 font-semibold text-right">Kebutuhan</th>
+<th class="py-2 px-4 font-semibold text-center">Status & Aksi</th>
+</tr>
+</thead>
+<tbody class="text-sm">
+<tr class="border-b border-slate-50">
+<td class="py-3 px-4 text-slate-700 font-medium">Beras Medium</td>
+<td class="py-3 px-4 text-right text-green-600">800 kg</td>
+<td class="py-3 px-4 text-right text-slate-500">480 kg</td>
+<td class="py-3 px-4 text-center"><span class="bg-green-100 text-green-700 text-[10px] px-2 py-1 rounded">Aman</span></td>
+</tr>
+<tr class="border-b border-slate-50 bg-red-50/30">
+<td class="py-3 px-4 text-slate-700 font-medium">Telur Ayam</td>
+<td class="py-3 px-4 text-right text-red-500 font-bold">20 kg</td>
+<td class="py-3 px-4 text-right text-slate-500">180 kg</td>
+<td class="py-3 px-4 text-center"><button class="text-[10px] bg-red-500 text-white px-2 py-1 rounded shadow-sm hover:bg-red-600">Buat PO: 160kg</button></td>
+</tr>
+<tr class="border-b border-slate-50">
+<td class="py-3 px-4 text-slate-700 font-medium">Kacang Hijau</td>
+<td class="py-3 px-4 text-right text-red-500 font-bold">0 kg</td>
+<td class="py-3 px-4 text-right text-slate-500">85 kg</td>
+<td class="py-3 px-4 text-center"><button class="text-[10px] bg-red-500 text-white px-2 py-1 rounded shadow-sm hover:bg-red-600">Buat PO: 85kg</button></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+<div class="px-5 py-3 border-b border-slate-100 flex items-center gap-2 bg-slate-50/50">
+<h3 class="font-bold text-slate-800 text-sm flex items-center gap-2"><span>🚚</span> Live Tracking & Logistik Balik (Tray)</h3>
+</div>
+<div class="p-4">
+<div class="space-y-4 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-slate-200 before:to-transparent">
+<div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+<div class="flex items-center justify-center w-6 h-6 rounded-full border border-white bg-green-500 text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 text-[10px]">✓</div>
+<div class="w-[calc(100%-2.5rem)] md:w-[calc(50%-1.5rem)] p-3 rounded-lg border border-slate-200 bg-white shadow-sm flex flex-col gap-1">
+<div class="flex justify-between items-center">
+<span class="font-bold text-slate-800 text-xs">SDN 01 Makassar</span>
+<span class="text-[10px] bg-green-100 text-green-700 px-1.5 py-0.5 rounded">e-POD Validated</span>
+</div>
+<div class="flex justify-between text-[11px] text-slate-500 border-t border-slate-100 mt-1 pt-1">
+<span>Dikirim: 450 Porsi</span>
+<span class="text-orange-600 font-medium">Tray Kembali: 448/450</span>
+</div>
+</div>
+</div>
+<div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+<div class="flex items-center justify-center w-6 h-6 rounded-full border border-white bg-blue-500 text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 text-[10px]">🔄</div>
+<div class="w-[calc(100%-2.5rem)] md:w-[calc(50%-1.5rem)] p-3 rounded-lg border border-blue-200 bg-blue-50 shadow-sm flex flex-col gap-1">
+<div class="flex justify-between items-center">
+<span class="font-bold text-blue-800 text-xs">SMPN 4 Makassar</span>
+<span class="text-[10px] text-blue-600 font-medium">Kurir Menjemput Tray</span>
+</div>
+<div class="flex justify-between text-[11px] text-slate-500 border-t border-blue-100 mt-1 pt-1">
+<span>Dikirim: 620 Porsi</span>
+<span class="text-slate-400">Menunggu pickup...</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-6">
+<div class="bg-white rounded-xl border border-yellow-200 shadow-sm overflow-hidden flex flex-col">
+<div class="px-4 py-3 bg-yellow-50 border-b border-yellow-200 flex items-center justify-between">
+<h3 class="font-bold text-yellow-800 text-sm flex items-center gap-2"><span>⭐</span> Ulasan Sekolah Terbaru</h3>
+<span class="text-[10px] text-yellow-700 font-bold bg-white px-2 rounded-full border border-yellow-200">Rata-rata 4.8/5</span>
+</div>
+<div class="p-4 flex-1 flex flex-col gap-3">
+<div class="border-b border-slate-100 pb-3">
+<div class="flex justify-between items-center mb-1">
+<span class="text-xs font-bold text-slate-700">Guru Piket - SDN 01</span>
+<span class="text-xs text-yellow-500">★★★★★</span>
+</div>
+<p class="text-[11px] text-slate-500 italic">"Menu ayam teriyaki sangat disukai anak-anak. Nasi hangat dan distribusi tepat jam 07.15 pagi. Terima kasih."</p>
+</div>
+<div class="">
+<div class="flex justify-between items-center mb-1">
+<span class="text-xs font-bold text-slate-700">Kepsek - SDN 12</span>
+<span class="text-xs text-yellow-500">★★★★☆</span>
+</div>
+<p class="text-[11px] text-slate-500 italic">"Gizi seimbang, namun sayur brokoli ada beberapa porsi yang potongannya terlalu besar untuk siswa kelas 1."</p>
+</div>
+<button class="w-full mt-2 border border-slate-200 text-slate-600 bg-slate-50 text-xs py-1.5 rounded hover:bg-slate-100 transition font-medium">Lihat Semua Ulasan</button>
+</div>
+</div>
+<div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+<div class="px-4 py-3 border-b border-slate-100">
+<h3 class="font-bold text-slate-800 text-sm">Status QC & Higienitas</h3>
+</div>
+<div class="p-4 flex flex-col gap-3">
+<div class="flex items-center justify-between text-xs">
+<span class="text-slate-600">Suhu Inti Daging (Min 75°C)</span>
+<span class="font-bold text-green-600 bg-green-50 px-2 py-0.5 rounded">Passed: 82°C</span>
+</div>
+<div class="flex items-center justify-between text-xs">
+<span class="text-slate-600">Sanitasi Alat Masak</span>
+<span class="font-bold text-green-600 bg-green-50 px-2 py-0.5 rounded">Checked 04:00 AM</span>
+</div>
+<div class="flex items-center justify-between text-xs">
+<span class="text-slate-600">Suhu Boks Termal</span>
+<span class="font-bold text-green-600 bg-green-50 px-2 py-0.5 rounded">Dipertahankan 60°C</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<p class="text-center text-xs text-slate-400 mt-4 italic">Wireframe UI merepresentasikan integrasi fitur Perencanaan Belanja Cerdas (Rapor MBG) dan Manajemen Tagihan/Tray Otomatis (MBG Connect).</p>
+</section>
+</main>
+<footer class="mt-20 border-t border-slate-200 bg-white py-10">
+<div class="max-w-7xl mx-auto px-4 text-center text-slate-500 text-sm">
+<p>Dokumen PRD & Mockup ini disusun sebagai cetak biru Sistem Dapur Makan Bergizi Gratis (MBG).</p>
+</div>
+</footer>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+Chart.defaults.font.family = "'Inter', sans-serif";
+Chart.defaults.color = '#64748B';
+function wrapLabel(text) {
+if (text.length <= 16) return text;
+const words = text.split(' ');
+const lines = [];
+let currentLine = '';
+words.forEach(word => {
+if ((currentLine + word).length > 16) {
+if (currentLine) lines.push(currentLine.trim());
+currentLine = word + ' ';
+} else {
+currentLine += word + ' ';
+}
+});
+if (currentLine) lines.push(currentLine.trim());
+return lines.length > 1 ? lines : lines[0];
+}
+const customTooltip = {
+callbacks: {
+title: function(tooltipItems) {
+const item = tooltipItems[0];
+let label = item.chart.data.labels[item.dataIndex];
+if (Array.isArray(label)) {
+return label.join(' ');
+} else {
+return label;
+}
+}
+},
+backgroundColor: 'rgba(30, 41, 59, 0.9)',
+titleFont: { size: 14, weight: 'bold' },
+bodyFont: { size: 13 },
+padding: 12,
+cornerRadius: 8,
+displayColors: true
+};
+const rawDemoLabels = [
+"Siswa Sekolah Dasar & Madrasah",
+"Balita & Ibu Hamil Risiko",
+"Siswa Menengah Pertama",
+"Siswa Menengah Atas & Kejuruan"
+];
+const processedDemoLabels = rawDemoLabels.map(wrapLabel);
+const ctxDemo = document.getElementById('demografiChart').getContext('2d');
+new Chart(ctxDemo, {
+type: 'doughnut',
+data: {
+labels: processedDemoLabels,
+datasets: [{
+data: [44, 30, 15, 11],
+backgroundColor: [
+'#1E3A8A',
+'#F97316',
+'#14B8A6',
+'#EAB308'
+],
+borderWidth: 0,
+hoverOffset: 10
+}]
+},
+options: {
+responsive: true,
+maintainAspectRatio: false,
+cutout: '65%',
+plugins: {
+legend: { position: 'right', labels: { padding: 15, font: { size: 11 } } },
+tooltip: customTooltip
+}
+}
+});
+const rawKomoLabels = [
+"Beras Karbohidrat Utama",
+"Daging Ayam Ras Segar",
+"Sayur Mayur & Buah"
+];
+const processedKomoLabels = rawKomoLabels.map(wrapLabel);
+const ctxKomo = document.getElementById('komoditasChart').getContext('2d');
+new Chart(ctxKomo, {
+type: 'bar',
+data: {
+labels: processedKomoLabels,
+datasets: [{
+label: 'Target Serapan (Ribuan Ton)',
+data: [6700, 1200, 4000],
+backgroundColor: '#1E3A8A',
+borderRadius: 6,
+barPercentage: 0.6
+}]
+},
+options: {
+responsive: true,
+maintainAspectRatio: false,
+indexAxis: 'y',
+scales: {
+x: { beginAtZero: true, grid: { color: '#F1F5F9' } },
+y: { grid: { display: false }, ticks: { font: { weight: '600' } } }
+},
+plugins: {
+legend: { display: false },
+tooltip: customTooltip
+}
+}
+});
+});
+</script>
+</body>
+</html>
